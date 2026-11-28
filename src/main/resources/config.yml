@@ -140,8 +140,19 @@ mining-spread-divisor: 100
 # Note: It's a virtual cap, meaning that the player can have more than this, but anymore will just be ignored
 mining-spread-cap: 10000
 
+# Enables integration with PlaceholderAPI, which adds placeholders for all Player Stats
+enable-placeholderapi-integration: true
+
+# Enables integration with the WorldGuard plugin, allowing you to set block place/break permissions for custom blocks. Requires WorldGuard.
+enable-worldguard-integration: false
+
 # Disables the default stat gathering and calculation. May be useful if working with integrations or custom additions.
 disable-default-stat-modifiers: false
 
 # Enables integration with the ExecutableItems plugin. Requires SCore and ExecutableItems to be installed
 enable-executableitems-integration: false
+
+# Enables integration with the MMOItems plugin. Requires MythicLib and MMOItems to be installed
+enable-mmoitems-integration: false
+
+enable-itemsadder-integration: false

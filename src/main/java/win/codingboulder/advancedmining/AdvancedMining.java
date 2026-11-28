@@ -6,6 +6,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.java.JavaPlugin;
+import win.codingboulder.advancedmining.integrations.IntegrationManager;
 import win.codingboulder.advancedmining.mechanics.*;
 
 import java.io.File;
@@ -39,7 +40,10 @@ public final class AdvancedMining extends JavaPlugin {
         new AdvancedMiningCommand(this);
 
         BlockRegenSystem.loadSystem(this);
-        PlayerStats.registerDefaultStatModifiers();
+        if (!Config.disableDefaultStatModifiers) PlayerStats.registerDefaultStatModifiers();
+
+        IntegrationManager.checkIntegrations();
+        IntegrationManager.initialiseIntegrations();
 
         getLogger().info("AdvancedMining enabled!");
 
@@ -62,6 +66,13 @@ public final class AdvancedMining extends JavaPlugin {
     public void loadConfig() {
 
         Config.loadConfig();
+
+        CustomBlock.loadAll();
+        BlockDrops.loadAll();
+        DefaultBlocks.loadFromFile();
+        DefaultTools.loadFromFile();
+
+        getInstance().getLogger().info("Config loaded!");
 
     }
 
@@ -111,6 +122,10 @@ public final class AdvancedMining extends JavaPlugin {
 
         public static boolean disableDefaultStatModifiers;
         public static boolean enableExecutableItemsIntegration;
+        public static boolean enablePlaceholderAPIIntegration;
+        public static boolean enableMMOItemsIntegration;
+        public static boolean enableItemsAdderIntegration;
+        public static boolean enableWorldGuardIntegration;
 
         @SuppressWarnings("ResultOfMethodCallIgnored")
         public static void loadConfig() {
@@ -166,13 +181,10 @@ public final class AdvancedMining extends JavaPlugin {
 
             disableDefaultStatModifiers = config.getBoolean("disable-default-stat-modifiers", false);
             enableExecutableItemsIntegration = config.getBoolean("enable-executableitems-integration", false);
-
-            CustomBlock.loadAll();
-            BlockDrops.loadAll();
-            DefaultBlocks.loadFromFile();
-            DefaultTools.loadFromFile();
-
-            getInstance().getLogger().info("Config loaded!");
+            enablePlaceholderAPIIntegration = config.getBoolean("enable-placeholderapi-integration", true);
+            enableItemsAdderIntegration = config.getBoolean("enable-itemsadder-integration", false);
+            enableMMOItemsIntegration = config.getBoolean("enable-mmoitems-integration", false);
+            enableWorldGuardIntegration = config.getBoolean("enable-worldguard-integration", false);
 
         }
 

@@ -66,10 +66,12 @@ public class PlayerStats implements Cloneable {
         this.player = player;
     }
 
-    public void calculateStats() {
+    public PlayerStats calculateStats() {
 
         statModifiers.forEach((id, consumer) -> consumer.accept(player, this));
         isCalculated = true;
+
+        return this;
 
     }
 
