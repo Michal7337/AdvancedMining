@@ -12,6 +12,7 @@ import io.papermc.paper.math.BlockPosition;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.TypedKey;
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
@@ -31,6 +32,7 @@ import win.codingboulder.advancedmining.mechanics.DefaultTools;
 import win.codingboulder.advancedmining.util.BlockDropsArgument;
 import win.codingboulder.advancedmining.util.CustomBlockArgument;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static io.papermc.paper.command.brigadier.Commands.literal;
@@ -802,6 +804,30 @@ public class AdvancedMiningCommand {
 
                 .then(literal("item")
                     .then(literal("hand").requires(source -> source.getSender() instanceof Player)
+
+                        .then(literal("update-placeholders")
+                            .executes(context -> {
+
+                                Player player = (Player) context.getSource().getSender();
+                                ItemStack item = player.getInventory().getItemInMainHand();
+
+                                List<Component> loreList = item.lore();
+                                if (loreList == null) return 1;
+                                ArrayList<Component> newLore = new ArrayList<>();
+
+                                loreList.forEach(component -> {
+                                    if (component instanceof TextComponent textComponent) {
+                                        newLore.add(textComponent.content(PlaceholderAPI.setPlaceholders(player, textComponent.content())));
+                                    } else newLore.add(component);
+                                });
+
+                                item.lore(newLore);
+
+                                player.sendRichMessage("<green>Item lore updated!");
+
+                                return 1;
+
+                            }))
 
                         .then(literal("set-type")
                             .then(literal("tool")

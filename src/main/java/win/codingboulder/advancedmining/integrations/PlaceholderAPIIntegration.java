@@ -31,6 +31,8 @@ public class PlaceholderAPIIntegration extends PlaceholderExpansion {
     @Override
     public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
 
+        if (player == null) return null;
+
         String identifier = params.toLowerCase();
 
         switch (identifier) {
