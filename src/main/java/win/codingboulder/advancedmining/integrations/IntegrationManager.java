@@ -74,7 +74,7 @@ public class IntegrationManager {
 
         if (isInitialised) return;
 
-
+        if (placeholderAPIenabled) new PlaceholderAPIIntegration().register();
 
         isInitialised = true;
 
