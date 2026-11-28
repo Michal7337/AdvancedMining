@@ -37,7 +37,7 @@ public class MiningEvents implements Listener {
         Player player = event.getPlayer();
         Block block = event.getBlock();
 
-        if (!player.getGameMode().equals(GameMode.SURVIVAL)) return; // Return if the player is not in survival to not break stuff
+        if (!(player.getGameMode().equals(GameMode.SURVIVAL) || player.getGameMode().equals(GameMode.ADVENTURE))) return; // Return if the player is not in survival or adventure to not break stuff
 
         // Check if there is a default mapping for this material
         // If there is no default mapping or if a block is placed there normally set it normally
