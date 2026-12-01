@@ -348,6 +348,18 @@ public class AdvancedMiningCommand {
 
                                     }))
                             )
+                            .then(literal("requires-can-break")
+                                .then(argument("value", BoolArgumentType.bool())
+                                    .executes(context -> {
+
+                                        CustomBlock block = context.getArgument("block", CustomBlock.class);
+                                        block.editAndSave(b -> b.setRequiresCanBreak(BoolArgumentType.getBool(context, "value")));
+
+                                        context.getSource().getSender().sendRichMessage("<green>Block edited!");
+                                        return 1;
+
+                                    }))
+                            )
                             .then(literal("dropped-xp")
                                 .then(argument("min-amount", IntegerArgumentType.integer(0))
                                     .then(argument("max-amount", IntegerArgumentType.integer(0))
@@ -903,6 +915,42 @@ public class AdvancedMiningCommand {
                                     })))
                         )
                         .then(literal("set-stats")
+                            .then(literal("can-break")
+                                .then(literal("add-block")
+                                    .then(argument("value", CustomBlockArgument.blockArgument())
+                                        .executes(context -> {
+
+                                            CustomBlock customBlock = context.getArgument("value", CustomBlock.class);
+                                            PlayerStats.editToolWithCommandContext(context, pdc -> {
+                                                ArrayList<String> blocks = new ArrayList<>(pdc.getOrDefault(PlayerStats.CAN_BREAK_KEY, PersistentDataType.LIST.strings(), List.of()));
+                                                blocks.add(customBlock.id());
+                                                pdc.set(PlayerStats.CAN_BREAK_KEY, PersistentDataType.LIST.strings(), blocks);
+                                            });
+
+                                            return 1;
+
+                                        })))
+                                .then(literal("remove-block")
+                                    .then(argument("value", CustomBlockArgument.blockArgument())
+                                        .executes(context -> {
+
+                                            CustomBlock customBlock = context.getArgument("value", CustomBlock.class);
+                                            PlayerStats.editToolWithCommandContext(context, pdc -> {
+                                                ArrayList<String> blocks = new ArrayList<>(pdc.getOrDefault(PlayerStats.CAN_BREAK_KEY, PersistentDataType.LIST.strings(), List.of()));
+                                                blocks.remove(customBlock.id());
+                                                pdc.set(PlayerStats.CAN_BREAK_KEY, PersistentDataType.LIST.strings(), blocks);
+                                            });
+
+                                            return 1;
+
+                                        }))))
+                            .then(literal("can-break-exclusive")
+                                .then(argument("value", BoolArgumentType.bool())
+                                    .executes(context -> {
+                                        PlayerStats.editToolWithCommandContext(context, pdc ->
+                                            pdc.set(PlayerStats.TOOL_CAN_BREAK_EXCLUSIVE_KEY, PersistentDataType.BOOLEAN, BoolArgumentType.getBool(context, "value")));
+                                        return 1;
+                                    })))
                             .then(literal("uses-durability")
                                 .then(argument("value", BoolArgumentType.bool())
                                     .executes(context -> {

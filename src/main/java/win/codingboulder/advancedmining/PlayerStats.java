@@ -36,6 +36,8 @@ public class PlayerStats implements Cloneable {
     public static final NamespacedKey DROP_CHANCE_BONUS_KEY = new NamespacedKey(NAMESPACE, "drop_chance_bonus");
     public static final NamespacedKey DROP_ROLLS_BONUS_KEY = new NamespacedKey(NAMESPACE, "drop_rolls_bonus");
     public static final NamespacedKey USES_DURABILITY_KEY = new NamespacedKey(NAMESPACE, "uses_durability");
+    public static final NamespacedKey CAN_BREAK_KEY = new NamespacedKey(NAMESPACE, "can_break");
+    public static final NamespacedKey TOOL_CAN_BREAK_EXCLUSIVE_KEY = new NamespacedKey(NAMESPACE, "can_break_exclusive");
 
     private Player player;
     private boolean isCalculated;
@@ -58,6 +60,9 @@ public class PlayerStats implements Cloneable {
     private int dropRollsBonus;
 
     private int vanillaFortuneDropBonus; // Internal value for vanilla fortune multiplier
+    private boolean toolCanBreakExclusive; // Sets if the player's tool can break only the blocks in CanBreak
+    private final ArrayList<String> canBreak = new ArrayList<>(); // List of blocks with the RequiresCanBreak property the player can break
+    private final ArrayList<String> toolCanBreak = new ArrayList<>(); // List of blocks the tool can break
 
 
     private final HashMap<String, Object> otherStats = new HashMap<>();
@@ -112,19 +117,23 @@ public class PlayerStats implements Cloneable {
 
         if (item == null) return this;
 
-        miningSpeed += item.getPersistentDataContainer().getOrDefault(AdvancedMining.MINING_SPEED_KEY, PersistentDataType.FLOAT, 0f);
-        breakingPower += item.getPersistentDataContainer().getOrDefault(AdvancedMining.BREAKING_POWER_KEY, PersistentDataType.INTEGER, 0);
-        miningFortune += item.getPersistentDataContainer().getOrDefault(MINING_FORTUNE_KEY, PersistentDataType.FLOAT, 0f);
-        minXpDropBonus += item.getPersistentDataContainer().getOrDefault(MIN_XP_DROP_BONUS_KEY, PersistentDataType.INTEGER, 0);
-        maxXpDropBonus += item.getPersistentDataContainer().getOrDefault(MAX_XP_DROP_BONUS_KEY, PersistentDataType.INTEGER, 0);
-        miningSpread += item.getPersistentDataContainer().getOrDefault(MINING_SPREAD_KEY, PersistentDataType.INTEGER, 0);
-        if (item.getPersistentDataContainer().getOrDefault(TELEKINESIS_KEY, PersistentDataType.BOOLEAN, false)) hasTelekinesis = true;
-        if (item.getPersistentDataContainer().getOrDefault(SILK_TOUCH_KEY, PersistentDataType.BOOLEAN, false)) hasSilkTouch = true;
-        fortuneLevel += item.getPersistentDataContainer().getOrDefault(FORTUNE_LEVEL_KEY, PersistentDataType.INTEGER, 0);
-        dropMinAmountBonus += item.getPersistentDataContainer().getOrDefault(DROP_MIN_BONUS_KEY, PersistentDataType.INTEGER, 0);
-        dropMaxAmountBonus += item.getPersistentDataContainer().getOrDefault(DROP_MAX_BONUS_KEY, PersistentDataType.INTEGER, 0);
-        dropChanceBonus += item.getPersistentDataContainer().getOrDefault(DROP_CHANCE_BONUS_KEY, PersistentDataType.FLOAT, 0f);
-        dropRollsBonus += item.getPersistentDataContainer().getOrDefault(DROP_ROLLS_BONUS_KEY, PersistentDataType.INTEGER, 0);
+        PersistentDataContainerView pdc = item.getPersistentDataContainer();
+
+        miningSpeed += pdc.getOrDefault(AdvancedMining.MINING_SPEED_KEY, PersistentDataType.FLOAT, 0f);
+        breakingPower += pdc.getOrDefault(AdvancedMining.BREAKING_POWER_KEY, PersistentDataType.INTEGER, 0);
+        miningFortune += pdc.getOrDefault(MINING_FORTUNE_KEY, PersistentDataType.FLOAT, 0f);
+        minXpDropBonus += pdc.getOrDefault(MIN_XP_DROP_BONUS_KEY, PersistentDataType.INTEGER, 0);
+        maxXpDropBonus += pdc.getOrDefault(MAX_XP_DROP_BONUS_KEY, PersistentDataType.INTEGER, 0);
+        miningSpread += pdc.getOrDefault(MINING_SPREAD_KEY, PersistentDataType.INTEGER, 0);
+        if (pdc.getOrDefault(TELEKINESIS_KEY, PersistentDataType.BOOLEAN, false)) hasTelekinesis = true;
+        if (pdc.getOrDefault(SILK_TOUCH_KEY, PersistentDataType.BOOLEAN, false)) hasSilkTouch = true;
+        fortuneLevel += pdc.getOrDefault(FORTUNE_LEVEL_KEY, PersistentDataType.INTEGER, 0);
+        dropMinAmountBonus += pdc.getOrDefault(DROP_MIN_BONUS_KEY, PersistentDataType.INTEGER, 0);
+        dropMaxAmountBonus += pdc.getOrDefault(DROP_MAX_BONUS_KEY, PersistentDataType.INTEGER, 0);
+        dropChanceBonus += pdc.getOrDefault(DROP_CHANCE_BONUS_KEY, PersistentDataType.FLOAT, 0f);
+        dropRollsBonus += pdc.getOrDefault(DROP_ROLLS_BONUS_KEY, PersistentDataType.INTEGER, 0);
+
+        if (pdc.has(CAN_BREAK_KEY)) canBreak.addAll(pdc.get(CAN_BREAK_KEY, PersistentDataType.LIST.strings()));
 
         return this;
 
@@ -170,6 +179,9 @@ public class PlayerStats implements Cloneable {
             playerStats.setMiningSpeed(miningSpeed);
             playerStats.setBreakingPower(breakingPower);
             playerStats.setToolType(toolType);
+
+            playerStats.setToolCanBreakExclusive(pdc.getOrDefault(TOOL_CAN_BREAK_EXCLUSIVE_KEY, PersistentDataType.BOOLEAN, false));
+            if (pdc.has(CAN_BREAK_KEY)) playerStats.toolCanBreak.addAll(pdc.get(CAN_BREAK_KEY, PersistentDataType.LIST.strings()));
 
         });
 
@@ -400,6 +412,22 @@ public class PlayerStats implements Cloneable {
         this.vanillaFortuneDropBonus = vanillaFortuneDropBonus;
     }
 
+    public ArrayList<String> canBreak() {
+        return canBreak;
+    }
+
+    public boolean toolCanBreakExclusive() {
+        return toolCanBreakExclusive;
+    }
+
+    public void setToolCanBreakExclusive(boolean toolCanBreakExclusive) {
+        this.toolCanBreakExclusive = toolCanBreakExclusive;
+    }
+
+    public ArrayList<String> toolCanBreak() {
+        return toolCanBreak;
+    }
+
     @Override
     public String toString() {
         return "PlayerStats{" +
@@ -419,6 +447,7 @@ public class PlayerStats implements Cloneable {
             ", dropMaxAmountBonus=" + dropMaxAmountBonus +
             ", dropChanceBonus=" + dropChanceBonus +
             ", dropRollsBonus=" + dropRollsBonus +
+            ", canBreak=" + canBreak +
             ", otherStats=" + otherStats +
             '}';
     }

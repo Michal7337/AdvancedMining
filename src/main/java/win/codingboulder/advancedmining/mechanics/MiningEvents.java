@@ -80,6 +80,16 @@ public class MiningEvents implements Listener {
             return;
         }
 
+        // Check CanBreak to see if the player/tool can mine the block
+        if (playerStats.toolCanBreakExclusive() && !playerStats.toolCanBreak().contains(customBlock.id())) {
+            player.sendRichMessage("<red>You can't mine this block with this tool!");
+            return;
+        }
+        if (customBlock.requiresCanBreak() && !playerStats.canBreak().contains(customBlock.id())) {
+            player.sendRichMessage("<red>You can't mine this block with this tool!");
+            return;
+        }
+
         if (miningRunnables.containsKey(player)) { // If the player was mining something
 
             LinkedHashMap<Block, MiningRunnable> playerRunnables = miningRunnables.get(player); // Get the blocks the player is mining

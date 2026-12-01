@@ -89,6 +89,8 @@ public class CustomBlock {
     private float miningSpreadResistance;
     private ArrayList<String> miningSpreadCompatibleBlocks;
 
+    private boolean requiresCanBreak;
+
     // break -> delay -> replace(type) for [regenTime] -> set block back
     // if regenTime = -1 don't set block back
 
@@ -167,7 +169,7 @@ public class CustomBlock {
 
     }
 
-    public CustomBlock(String id, String name, Material material, float strength, int hardness, String bestTool, String texture, String breakSound, String placeSound, Material iconMaterial, String dropsFile, int minXpDrop, int maxXpDrop, String blockRegenType, int regenTime, int regenDelay, Material regenVanillaMaterial, String regenCustomBlock, String regenTempBlockType, Material regenTempVanillaMaterial, String regenTempCustomBlock, String regenAlternativeType, float regenAlternativeChance, int regenAlternativeDelay, int regenAlternativeTime, Material regenAltVanillaMaterial, String regenAltCustomBlock, boolean enableMiningSpread, float miningSpreadResistance, ArrayList<String> miningSpreadCompatibleBlocks) {
+    public CustomBlock(String id, String name, Material material, float strength, int hardness, String bestTool, String texture, String breakSound, String placeSound, Material iconMaterial, String dropsFile, int minXpDrop, int maxXpDrop, String blockRegenType, int regenTime, int regenDelay, Material regenVanillaMaterial, String regenCustomBlock, String regenTempBlockType, Material regenTempVanillaMaterial, String regenTempCustomBlock, String regenAlternativeType, float regenAlternativeChance, int regenAlternativeDelay, int regenAlternativeTime, Material regenAltVanillaMaterial, String regenAltCustomBlock, boolean enableMiningSpread, float miningSpreadResistance, ArrayList<String> miningSpreadCompatibleBlocks, boolean requiresCanBreak) {
 
         this.id = id;
         this.name = name;
@@ -199,6 +201,7 @@ public class CustomBlock {
         this.enableMiningSpread = enableMiningSpread;
         this.miningSpreadResistance = miningSpreadResistance;
         this.miningSpreadCompatibleBlocks = miningSpreadCompatibleBlocks;
+        this.requiresCanBreak = requiresCanBreak;
 
         constructAttributes();
 
@@ -703,6 +706,14 @@ public class CustomBlock {
 
     public void setEnableMiningSpread(boolean enableMiningSpread) {
         this.enableMiningSpread = enableMiningSpread;
+    }
+
+    public boolean requiresCanBreak() {
+        return requiresCanBreak;
+    }
+
+    public void setRequiresCanBreak(boolean requiresCanBreak) {
+        this.requiresCanBreak = requiresCanBreak;
     }
 
 }
