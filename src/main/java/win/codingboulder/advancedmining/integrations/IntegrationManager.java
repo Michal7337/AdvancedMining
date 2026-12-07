@@ -1,6 +1,8 @@
 package win.codingboulder.advancedmining.integrations;
 
 import org.bukkit.Bukkit;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import win.codingboulder.advancedmining.AdvancedMining;
 
@@ -77,6 +79,20 @@ public class IntegrationManager {
         if (placeholderAPIenabled) new PlaceholderAPIIntegration().register();
 
         isInitialised = true;
+
+    }
+
+    public static boolean playerCanBreakBlock(Player player, Block block) {
+
+        if (worldGuardEnabled) return WorldGuardIntegration.canBreakBlock(player, block);
+        else return true;
+
+    }
+
+    public static boolean playerCanPlaceBlock(Player player, Block block) {
+
+        if (worldGuardEnabled) return WorldGuardIntegration.canPlaceBlock(player, block);
+        else return true;
 
     }
 

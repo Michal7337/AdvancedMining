@@ -5,4 +5,4 @@ api-version: '1.21'
 authors: [ CodingBoulder ]
 description: A plugin that adds a custom mining system
 website: https://modrinth.com/plugin/advancedmining
-softdepend: [PlaceholderAPI, SCore, ExecutableItems]
+softdepend: [PlaceholderAPI, WorldGuard, SCore, ExecutableItems, ExecutableEvents]

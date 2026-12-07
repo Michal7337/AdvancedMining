@@ -23,6 +23,7 @@ import win.codingboulder.advancedmining.BlockDataStorage;
 import win.codingboulder.advancedmining.CustomBlock;
 import win.codingboulder.advancedmining.PlayerStats;
 import win.codingboulder.advancedmining.api.CustomBlockBreakStartEvent;
+import win.codingboulder.advancedmining.integrations.IntegrationManager;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -54,6 +55,12 @@ public class MiningEvents implements Listener {
         assert attrib != null;
         attrib.setBaseValue(0d);
         attrib.getModifiers().forEach(attrib::removeModifier);
+
+        // Check WorldGuard for break permission
+        if (!IntegrationManager.playerCanBreakBlock(player, block)) {
+            player.sendRichMessage("<red>You don't have permission to mine this block!");
+            return;
+        }
 
         // Get and calculate PlayerStats
         PlayerStats playerStats = new PlayerStats(player);
@@ -179,6 +186,8 @@ public class MiningEvents implements Listener {
 
     @EventHandler
     public void onBlockPlace(@NotNull BlockPlaceEvent event) {
+
+        if (!IntegrationManager.playerCanPlaceBlock(event.getPlayer(), event.getBlock())) return; // Check WorldGuard for place permission
 
         ItemStack itemStack = event.getItemInHand();
         Block block = event.getBlock();

@@ -141,7 +141,7 @@ mining-spread-divisor: 100
 mining-spread-cap: 10000
 
 # Enables integration with PlaceholderAPI, which adds placeholders for all Player Stats
-enable-placeholderapi-integration: true
+enable-placeholderapi-integration: false
 
 # Enables integration with the WorldGuard plugin, allowing you to set block place/break permissions for custom blocks. Requires WorldGuard.
 enable-worldguard-integration: false
@@ -155,4 +155,5 @@ enable-executableitems-integration: false
 # Enables integration with the MMOItems plugin. Requires MythicLib and MMOItems to be installed
 enable-mmoitems-integration: false
 
+# Enables integration with the ItemsAdder plugin. Requires ItemsAdder.
 enable-itemsadder-integration: false

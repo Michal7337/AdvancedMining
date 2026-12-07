@@ -20,7 +20,10 @@ repositories {
         url = "https://repo.ssomar.com/releases/"
     }
     maven {
-        url = 'https://repo.extendedclip.com/releases/'
+        url = "https://repo.extendedclip.com/releases/"
+    }
+    maven {
+        url = "https://maven.enginehub.org/repo/"
     }
 }
 
@@ -30,7 +33,8 @@ dependencies {
     implementation("net.kyori:adventure-api:5.2.0")
 
     compileOnly("com.ssomar:SCore:5.26.10.17")
-    compileOnly ("me.clip:placeholderapi:2.12.3")
+    compileOnly("me.clip:placeholderapi:2.12.3")
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17")
 
 }
 

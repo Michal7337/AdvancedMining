@@ -181,7 +181,7 @@ public final class AdvancedMining extends JavaPlugin {
 
             disableDefaultStatModifiers = config.getBoolean("disable-default-stat-modifiers", false);
             enableExecutableItemsIntegration = config.getBoolean("enable-executableitems-integration", false);
-            enablePlaceholderAPIIntegration = config.getBoolean("enable-placeholderapi-integration", true);
+            enablePlaceholderAPIIntegration = config.getBoolean("enable-placeholderapi-integration", false);
             enableItemsAdderIntegration = config.getBoolean("enable-itemsadder-integration", false);
             enableMMOItemsIntegration = config.getBoolean("enable-mmoitems-integration", false);
             enableWorldGuardIntegration = config.getBoolean("enable-worldguard-integration", false);
