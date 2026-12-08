@@ -122,6 +122,7 @@ public final class AdvancedMining extends JavaPlugin {
 
         public static boolean disableDefaultStatModifiers;
         public static boolean enableExecutableItemsIntegration;
+        public static boolean enableExecutableEventsIntegration;
         public static boolean enablePlaceholderAPIIntegration;
         public static boolean enableMMOItemsIntegration;
         public static boolean enableItemsAdderIntegration;
@@ -181,6 +182,7 @@ public final class AdvancedMining extends JavaPlugin {
 
             disableDefaultStatModifiers = config.getBoolean("disable-default-stat-modifiers", false);
             enableExecutableItemsIntegration = config.getBoolean("enable-executableitems-integration", false);
+            enableExecutableEventsIntegration = config.getBoolean("enable-executableevents-integration", false);
             enablePlaceholderAPIIntegration = config.getBoolean("enable-placeholderapi-integration", false);
             enableItemsAdderIntegration = config.getBoolean("enable-itemsadder-integration", false);
             enableMMOItemsIntegration = config.getBoolean("enable-mmoitems-integration", false);

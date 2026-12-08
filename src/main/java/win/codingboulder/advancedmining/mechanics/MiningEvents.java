@@ -200,6 +200,8 @@ public class MiningEvents implements Listener {
 
         if (customBlock.placeSound() != null) block.getWorld().playSound(Sound.sound(customBlock.placeSound(), Sound.Source.BLOCK, 16, 1), block.getX(), block.getY(), block.getZ());
 
+        IntegrationManager.onBlockPlace(event.getPlayer(), block, customBlock);
+
     }
 
     @EventHandler

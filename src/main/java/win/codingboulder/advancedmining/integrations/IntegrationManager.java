@@ -4,7 +4,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
+import org.jspecify.annotations.NonNull;
 import win.codingboulder.advancedmining.AdvancedMining;
+import win.codingboulder.advancedmining.CustomBlock;
 
 import java.util.logging.Logger;
 
@@ -17,6 +19,7 @@ public class IntegrationManager {
     private static boolean placeholderAPIenabled;
     private static boolean MMOItemsEnabled;
     private static boolean itemsAdderEnabled;
+    private static boolean executableItemsEnabled;
     private static boolean executableEventsEnabled;
     private static boolean worldGuardEnabled;
 
@@ -36,10 +39,19 @@ public class IntegrationManager {
 
         if (Config.enableExecutableItemsIntegration) {
             if (pluginManager.isPluginEnabled("ExecutableItems")) {
-                executableEventsEnabled = true;
+                executableItemsEnabled = true;
                 logger.info("ExecutableItems integration enabled");
             } else {
                 logger.warning("ExecutableItems integration is enabled but ExecutableItems is missing / not loaded! Something might break!");
+            }
+        }
+
+        if (Config.enableExecutableEventsIntegration) {
+            if (pluginManager.isPluginEnabled("ExecutableEvents")) {
+                executableEventsEnabled = true;
+                logger.info("ExecutableEvents integration enabled");
+            } else {
+                logger.warning("ExecutableEvents integration is enabled but ExecutableEvents is missing / not loaded! Something might break!");
             }
         }
 
@@ -96,6 +108,32 @@ public class IntegrationManager {
 
     }
 
+    public static void onBlockBreak(Player player, @NonNull Block block, @NonNull CustomBlock customBlock, boolean isFromMiningSpread) {
+
+        if (executableEventsEnabled) {
+            String command = "run-custom-trigger trigger:advancedmining_custom_block_break " + (player == null ? null : player.getName()) + " " + customBlock.id() + " " + block.getX() + " " + block.getY() + " " + block.getZ() + " " + block.getWorld().getName() + " " + isFromMiningSpread;
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "ee " + command);
+        }
+        if (executableItemsEnabled) {
+            String command = "run-custom-trigger trigger:advancedmining_custom_block_break" + (player == null ? "" : " player:" + player.getName()) + " " + customBlock.id() + " " + block.getX() + " " + block.getY() + " " + block.getZ() + " " + block.getWorld().getName() + " " + isFromMiningSpread;
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "ei " + command);
+        }
+
+    }
+
+    public static void onBlockPlace(@NonNull Player player, @NonNull Block block, @NonNull CustomBlock customBlock) {
+
+        if (executableEventsEnabled) {
+            String command = "run-custom-trigger trigger:advancedmining_custom_block_place " + player.getName() + " " + customBlock.id() + " " + block.getX() + " " + block.getY() + " " + block.getZ() + " " + block.getWorld().getName();
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "ee " + command);
+        }
+        if (executableItemsEnabled) {
+            String command = "run-custom-trigger trigger:advancedmining_custom_block_place player:" + player.getName() + " " + customBlock.id() + " " + block.getX() + " " + block.getY() + " " + block.getZ() + " " + block.getWorld().getName();
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "ei " + command);
+        }
+
+    }
+
     public static boolean isInitialised() {
         return isInitialised;
     }
@@ -134,6 +172,15 @@ public class IntegrationManager {
     public static void setExecutableEventsEnabled(boolean executableEventsEnabled) {
         if (isInitialised) throw new IllegalStateException("Cannot change integration enable status after they have been initialised!");
         IntegrationManager.executableEventsEnabled = executableEventsEnabled;
+    }
+
+    public static boolean executableItemsEnabled() {
+        return executableItemsEnabled;
+    }
+
+    public static void setExecutableItemsEnabled(boolean executableItemsEnabled) {
+        if (isInitialised) throw new IllegalStateException("Cannot change integration enable status after they have been initialised!");
+        IntegrationManager.executableItemsEnabled = executableItemsEnabled;
     }
 
     public static boolean worldGuardEnabled() {

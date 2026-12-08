@@ -21,6 +21,7 @@ import win.codingboulder.advancedmining.CustomBlock;
 import win.codingboulder.advancedmining.PlayerStats;
 import win.codingboulder.advancedmining.api.CustomBlockBreakEvent;
 import win.codingboulder.advancedmining.api.CustomBlockBreakProgressEvent;
+import win.codingboulder.advancedmining.integrations.IntegrationManager;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -178,6 +179,8 @@ public class MiningRunnable extends BukkitRunnable {
             else if (tool.getItemMeta() instanceof Damageable damageable)
                 damageable.setDamage((damageable.hasMaxDamage() ? damageable.getMaxDamage() : tool.getType().getMaxDurability()) - 1);
         }
+
+        IntegrationManager.onBlockBreak(player, block, customBlock, !isOriginal);
 
     }
 

@@ -152,6 +152,9 @@ disable-default-stat-modifiers: false
 # Enables integration with the ExecutableItems plugin. Requires SCore and ExecutableItems to be installed
 enable-executableitems-integration: false
 
+# Enables integration with the ExecutableEvents plugin. Requires SCore and ExecutableEvents to be installed
+enable-executableevents-integration: false
+
 # Enables integration with the MMOItems plugin. Requires MythicLib and MMOItems to be installed
 enable-mmoitems-integration: false
 
