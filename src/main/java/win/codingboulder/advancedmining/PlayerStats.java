@@ -63,6 +63,7 @@ public class PlayerStats implements Cloneable {
     private boolean toolCanBreakExclusive; // Sets if the player's tool can break only the blocks in CanBreak
     private final ArrayList<String> canBreak = new ArrayList<>(); // List of blocks with the RequiresCanBreak property the player can break
     private final ArrayList<String> toolCanBreak = new ArrayList<>(); // List of blocks the tool can break
+    private boolean toolUsesDurability;
 
 
     private final HashMap<String, Object> otherStats = new HashMap<>();
@@ -182,6 +183,7 @@ public class PlayerStats implements Cloneable {
 
             playerStats.setToolCanBreakExclusive(pdc.getOrDefault(TOOL_CAN_BREAK_EXCLUSIVE_KEY, PersistentDataType.BOOLEAN, false));
             if (pdc.has(CAN_BREAK_KEY)) playerStats.toolCanBreak.addAll(pdc.get(CAN_BREAK_KEY, PersistentDataType.LIST.strings()));
+            playerStats.setToolUsesDurability(pdc.getOrDefault(USES_DURABILITY_KEY, PersistentDataType.BOOLEAN, false));
 
         });
 
@@ -283,9 +285,12 @@ public class PlayerStats implements Cloneable {
 
     }
 
-    public static boolean getToolUsesDurability(ItemStack tool) {
-        if (tool == null) return false;
-        return tool.getPersistentDataContainer().getOrDefault(USES_DURABILITY_KEY, PersistentDataType.BOOLEAN, false);
+    public boolean toolUsesDurability() {
+        return toolUsesDurability;
+    }
+
+    public void setToolUsesDurability(boolean toolUsesDurability) {
+        this.toolUsesDurability = toolUsesDurability;
     }
 
     public float miningSpeed() {

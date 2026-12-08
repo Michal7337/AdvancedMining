@@ -6,3 +6,4 @@ authors: [ CodingBoulder ]
 description: A plugin that adds a custom mining system
 website: https://modrinth.com/plugin/advancedmining
 softdepend: [PlaceholderAPI, WorldGuard, SCore, ExecutableItems, ExecutableEvents]
+loadbefore: [MMOItems]

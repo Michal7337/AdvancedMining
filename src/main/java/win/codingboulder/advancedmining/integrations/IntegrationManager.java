@@ -65,7 +65,7 @@ public class IntegrationManager {
         }
 
         if (Config.enableMMOItemsIntegration) {
-            if (pluginManager.isPluginEnabled("MMOItems")) {
+            if (pluginManager.getPlugin("MMOItems") != null) {
                 MMOItemsEnabled = true;
                 logger.info("MMOItems integration enabled");
             } else {
@@ -89,6 +89,7 @@ public class IntegrationManager {
         if (isInitialised) return;
 
         if (placeholderAPIenabled) new PlaceholderAPIIntegration().register();
+        if (MMOItemsEnabled) MMOItemsIntegration.initialise();
 
         isInitialised = true;
 

@@ -158,5 +158,3 @@ enable-executableevents-integration: false
 # Enables integration with the MMOItems plugin. Requires MythicLib and MMOItems to be installed
 enable-mmoitems-integration: false
 
-# Enables integration with the ItemsAdder plugin. Requires ItemsAdder.
-enable-itemsadder-integration: false
