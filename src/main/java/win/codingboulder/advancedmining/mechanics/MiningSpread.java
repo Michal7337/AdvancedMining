@@ -5,6 +5,7 @@ import org.bukkit.block.Block;
 import org.jspecify.annotations.NonNull;
 import win.codingboulder.advancedmining.AdvancedMining;
 import win.codingboulder.advancedmining.CustomBlock;
+import win.codingboulder.advancedmining.integrations.IntegrationManager;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -44,7 +45,7 @@ public class MiningSpread {
 
                 CustomBlock customBlock = CustomBlock.getCustomBlock(block);
                 if (customBlock == null) return;
-                if (customBlock.id().equals(brokenCustomBlock.id()) || brokenCustomBlock.miningSpreadCompatibleBlocks().contains(customBlock.id())) blocksInLayer.add(block);
+                if ((customBlock.id().equals(brokenCustomBlock.id()) || brokenCustomBlock.miningSpreadCompatibleBlocks().contains(customBlock.id())) && IntegrationManager.playerCanBreakBlock(runnable.player(), block)) blocksInLayer.add(block);
 
             });
 
