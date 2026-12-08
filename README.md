@@ -12,25 +12,30 @@ The required properties are:
 
 There also are optional properties:
 * The Best Tool to mine the block
-* A Custom Texture (explained later)
-* The Icon Material (explained later)
-* The Drops File Id (explained later)
+* A Custom Texture 
+* The Icon Material 
+* The Drops File Id 
 * The Break and Place sounds
+* A Minimum and Maximum amount of XP that can drop from the block
+* Block Regeneration system properties
+* Mining Spread system properties
+* Weather the block requires a compatible tool to break
 
 Custom Blocks are stored as JSON files in the `plugins/AdvancedMining/Blocks` directory.<br>
 To create a Custom Block you can use the `/advmining block create` command.<br>
 To set the optional properties you can use the `/advmining block edit [id]` command.<br>
 
-The **ID** of the block is used to identify the block in commands and other places.<br>
+The **ID** of the block is used to identify the block in commands and other places. It MUST be unique.<br>
 The **Name** is a string in the [MiniMessage Format](https://docs.advntr.dev/minimessage/format) (basically you can use tags like `<red>` or `<bold>`) that will be displayed in places like the Progress Bar.<br>
 The **Material** is the block that will be placed in the world.<br>
 
-The Player has 2 stats which are determined by the item they are holding: The **Mining Speed** and the **Breaking Power**. The held item can also specify the **Tool Type**.<br>
-To give a tool or set stats to the item you're holding use the `/advmining tool` command.
+The Player has stats which are determined by the item they are holding and their equipment.<br>
+The main ones are: **Mining Speed** and **Breaking Power**. The held item can also specify the **Tool Type**.<br>
+To give a tool or set stats of the item you're holding use the `/advmining item hand` command.
 
 **The whole mining system works by subtracting the player's Mining Speed from the mined block's Strength value every tick until it reaches 0.**<br>
 
-This means that if the player has 10 Mining Speed and the block he's mining has 500 strength, it will take 50 ticks (2.5 seconds) to mine the block. <br>
+This means that if the player has 10 Mining Speed and the block they are mining has 500 strength, it will take 50 ticks (2.5 seconds) to mine the block. <br>
 
 To mine a block the player needs to have **Breaking Power** equal to or higher than the block's **hardness** value. <br>
 
@@ -49,13 +54,26 @@ In the config you can set:
 * `simultaneous-broken-blocks-limit` - Sets the amount of blocks a player can have mining progress on at the same time. Set to one if you simply want to be able to stop mining a block and resume later. 
 * `mining-progress-reset-timer` - Sets the amount of ticks after which progress on perviously mined blocks is reset.
 * `allow-tool-swapping` - Sets if the player should be able to resume mining a block with a different tool to what they originally used to mine it.
-* `enchantments` - This section defines the behavior of enchantments. Efficiency can increase Mining Speed and Fortune can increase Block Drops. Both are disabled by default. If you are updating from an older version, copy the settings form the config file [here](https://github.com/Michal7337/AdvancedMining/blob/master/src/main/resources/config.yml).
-* `effects` - This section defines the behavior of potion effects. haste can increase Mining Speed and Mining Fatigue can decrease it. Both are disabled by default. If you are updating from an older version, copy the settings form the config file [here](https://github.com/Michal7337/AdvancedMining/blob/master/src/main/resources/config.yml).
+* `enchantments` - This section defines the behavior of enchantments. Efficiency can increase Mining Speed and Fortune can increase Block Drops. Both are disabled by default.
+* `effects` - This section defines the behavior of potion effects. haste can increase Mining Speed and Mining Fatigue can decrease it. Both are disabled by default.
 * `drop-chance-bonus-behavior` - Sets the behavior of the drop chance bonus.
 * `enable-mining-fortune` - Enables the Mining Fortune stat mechanic. It functions like in Hypixel Skyblock. (Every some amount of Mining Fortune, the multiplier of drops is increased by one) 
 * `mining-fortune-bonus-divisor` - Sets every how much Mining Fortune you get a guaranteed drop amount increase
 * `mining-fortune-per-fortune-level` - Sets how much Mining Fortune you get per level of the Fortune enchantment
 * `allow-stat-changing-during-block-break` - Sets if after a Player's Stats change when they are resuming mining a block, the new stats should be used.
+* `enable-xp-telekinesis` - Sets if dropped XP should go to the player's inventory if they have Telekinesis.
+* `enable-mining-spread` - Enables the Mining Spread mechanic.
+* `mining-spread-divisor` Sets every how much Mining Spread another broken block is guaranteed.
+* `mining-spread-cap` - Sets an effective limit on how much Mining Spread a player can have.
+* `mining-spread-take-durability` - Sets if blocks broken by Mining Spread should take the tool's durability.
+* `disable-default-stat-modifiers` - Disables the default stat gathering and calculation. May be useful if working with integrations or custom additions.
+* `enable-placeholderapi-integration` - Enables integration with PlaceholderAPI, which adds placeholders for all Player Stats
+* `enable-worldguard-integration` - Enables integration with the WorldGuard plugin, allowing the plugin to respect block place/break permissions. Requires WorldGuard.
+* `enable-executableitems-integration` - Enables integration with the ExecutableItems plugin. Requires SCore and ExecutableItems to be installed.
+* `enable-executableevents-integration` - Enables integration with the ExecutableEvents plugin. Requires SCore and ExecutableEvents to be installed.
+* `enable-mmoitems-integration` - Enables integration with the MMOItems plugin, which adds stats from AdvancedMining allowing you to set them to custom items. Requires MythicLib and MMOItems to be installed.
+
+**If you are updating from an older version and don't see some of the options in the config, copy the settings form the config file [here](https://github.com/Michal7337/AdvancedMining/blob/master/src/main/resources/config.yml).**
 
 *Note: These options are also explained in the config file and some details that are missing here could be there. <br>*
 
@@ -77,7 +95,7 @@ Then there is the `tool` item type. In the command you can optionally set its Mi
 All stats can be set with the `/advmining item hand set-stats <stat-name> <value>`command. Notable stats are:
 * `breakingPower` - Modifies your Breaking Power so you can make E.g. accessories that increase it.
 * `frotuneLevel` - Increases your level of fortune just like if you had the item enchanted with fortune.
-* `hasSilkTouch` - If any item has this stat drops will be rolled as if you had silk touch.
+* `hasSilkTouch` - If any item has this stat, drops will be rolled as if you had silk touch.
 * `hasTelekinesis` - If any of your items have this stat, block drops will go straight to the inventory of the Player who mined the block. Drops that don't fit will drop normally.
 
 To test stats you can use `/advmining item print-stats`. The `hand` option will print the stats of the item in your hand and the `player` option will print the stats of a Player.
@@ -121,7 +139,60 @@ Regen Time specifies in Ticks, how long the block will be regenerating. During t
 You can also specify the **delay** after which the regeneration will start.<br>
 You can specify `no-regen` in the command to disable the respective block regeneration. 
 
+### Mining Spread
+Players can have the Mining Spread stat. It If you are familiar with Mining Spread in Hypixel Skyblock, it works just the same. If not, then here's how it works:<br>
+Mining spread makes adjacent blocks break when mining a block with the `enableMiningSpread` property enabled. By default, blocks with the same ID can be broken by Mining Spread, but you can add other compatible blocks 
+with the `miningSpreadCompatibleBlocks` block property. The Mining Spread stat adds another broken block every `mining-spread-divisor` and a chance for another one with what's left over (just like Mining Fortune does with drops). Blocks can also specify 
+the `miningSpreadResistance` property, which just divides the Player's Mining Spread by its value and uses that for calculating the amount of blocks to break.<br> 
+The Mining Spread properties are set using the `/advmining block edit <block-id> mining-spread` command.
 
+### Can Break
+The Can Break stat is a list of Custom Block IDs and can be applied to any kind of item.
+Custom Blocks can specify the `requiresCanBreak` property, which when enabled will allow the block to be broken ONLY if the Player has a `CanBreak` stat that contains that Block's ID.
+Tools have a special stat called `toolCanBreakExclusive` which makes the tool able to mine ONLY the Blocks specified in its CanBreak instead of adding to the player's total Can Break list.
+
+### Uses Durability
+Tools can have the `UsesDurability` stat, which when true will make the tool loose Vanilla Durability when mining blocks (Mining Spread also counts).
+
+### Default Blocks and Tools
+The plugin has a system for setting a normal block type to be a custom block. To set a default block use `/advmining block set-default`. E.g. `/advmining block set-default minecraft:stone stone_block` will make all stone be the `stone_block` Custom Block.<br>
+The same can be done with Items and Tools. The command `/advmining tool set-default` sets an Item to always have the specified stats. E.g. `/advmining tool set-default minecraft:breeze_rod 2137 6 pickaxe` will make every breeze rod have 2137 mining speed, 6 breaking power and be the pickaxe tool type. The tool type is optional.<br>
+All default blocks and tools can be overridden by placing a custom block or setting the tool with the command.
+
+### Integrations With Other Plugins
+Integrations with each of the plugins have to be enabled in the config to work!
+
+#### PlaceholderAPI
+The PlaceholderAPI integrations adds two kinds of placeholders:<br>
+* `player_<stat>` - Returns the specified stat of the player. Example: `advancedmining_player_mining_speed` returns the Player's Mining Speed
+* `tool_<stat>` - Returns the specified stat of the item the player is currently holding in their main hand. Example: `advancedmining_tool_breaking_power` returns the Player's Tool's Breaking Power
+<br>
+The `<stat>` names are the same as the names in the item edit command but all lowercase and with words separated by `_`.
+
+#### WorldGuard
+This one is simple. If It's enabled AdvancedMining will respect Build and Break permissions in WorldGuard regions.
+This means that Players won't be able to even begin mining Custom Blocks if they don't have permission to Mine Blocks.
+
+#### ExecutableEvents and ExecutableItems
+If these integrations are enabled AdvancedMining will trigger `CUSTOM_TRIGGER` Activators in the respectable plugins with the id
+`advancedmining_custom_block_break` when a Custom Block is broken and `advancedmining_custom_block_place` when a Custom Block is placed.<br>
+The exact commands are:
+* `ee run-custom-trigger trigger:advancedmining_custom_block_break [Player] [CustomBlockID] [X] [Y] [Z] [World] [IsFromMiningSpread]`
+* `ei run-custom-trigger trigger:advancedmining_custom_block_break player:<Player> [CustomBlockID] [X] [Y] [Z] [World] [IsFromMiningSpread]`
+* `ee run-custom-trigger trigger:advancedmining_custom_block_place [Player] [CustomBlockID] [X] [Y] [Z] [World]`
+* `ei run-custom-trigger trigger:advancedmining_custom_block_place player:<Player> [CustomBlockID] [X] [Y] [Z] [World]`
+  <br>
+  The things in brackets are arguments that you can refer to with %argN% where N is a number starting from 0. See [The Documentation](https://splugins.net/docs/tools-for-all-plugins-score/custom-triggers) for more details.<br>
+  Note that the triggers you create must be of the type `CUSTOM_TRIGGER` and what matters is their ID, so the value below the `Activators:` line (Its `Activator0` by default) needs to be either `run-custom-trigger trigger:advancedmining_custom_block_break`
+  or `advancedmining_custom_block_place`. There can be multiple of them and all of them will run.
+
+#### MMOItems
+The MMOItems integration registers Custom Stats corresponding to all the stats in AdvancedMining. You can set them on items and they should just work. If they don't, make a Bug Report.<br>
+This integration also requires you to add some lines to the MMOItems config. Quoting [The MMOItems Documentation](https://docs.phoenixdevt.fr/mmoitems/api/new-stats#registering-a-stat):<br>
+Add your stat to your current lore format. You can do this by opening language/lore-format.yml and adding one line there; for example, - '#attack-damage#' is the line for the Attack Damage stat.
+<br>
+Edit your stats.yml configuration section and add the required translations here; for instance you'd add attack-damage: '&3 &7➸ Attack Damage: &f{value}' for the Attack Damage stat.
+<br> The stat names should be like in the item edit command but with some modifications. E.g. mining-speed, has-silk-touch
 
 ### Custom Textures
 The **Custom Texture** property you can optionally specify works by summoning an Item Display entity at the block's location. The entity displays an item with the `item_model` data component. The block property itself is just the key:value of the texture. <br>
@@ -140,12 +211,8 @@ Example of a working custom texture:<br>
 [![FTMv3rl.md.png](https://iili.io/FTMv3rl.md.png)](https://freeimage.host/i/FTMv3rl)<br>
 [![FTMvK22.md.png](https://iili.io/FTMvK22.md.png)](https://freeimage.host/i/FTMvK22)<br>
 
-## Miscellaneous 
 
-### Default Blocks and Tools
-The plugin has a system for setting a normal block type to be a custom block. To set a default block use `/advmining block set-default`. E.g. `/advmining block set-default minecraft:stone stone_block` will make all stone be the `stone_block` Custom Block.<br>
-The same can be done with Items and Tools. The command `/advmining tool set-default` sets an Item to always have the specified stats. E.g. `/advmining tool set-default minecraft:breeze_rod 2137 6 pickaxe` will make every breeze rod have 2137 mining speed, 6 breaking power and be the pickaxe tool type. The tool type is optional.<br>
-All default blocks and tools can be overridden by placing a custom block or setting the tool with the command.
+## Miscellaneous
 
 ### Other commands
 There are other commands not mentioned above:<br>
@@ -154,6 +221,8 @@ There are other commands not mentioned above:<br>
 `/advmining block place` places a Custom Block at the given location<br>
 `/advmining block fill` fills a given area with the specified custom block. You can optionally specify a block to replace<br>
 `/advmining reload` reloads the plugin's config, all the Blocks, Block Drops and default Tools and Blocks
+`/advmining item hand update-placeholders` updates PlaceHolderAPI placeholders in the held item's lore.
+`/advmining item print-stats [item/player]` prints either the Player's stats or the stats of the item the player is holding
 
 ### Planned / Considered Features
 Currently, I am considering adding the following features:
