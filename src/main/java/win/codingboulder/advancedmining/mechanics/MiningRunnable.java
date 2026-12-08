@@ -174,7 +174,7 @@ public class MiningRunnable extends BukkitRunnable {
 
         if (AdvancedMining.Config.miningSpreadEnable && isOriginal && customBlock.enableMiningSpread()) MiningSpread.runMiningSpread(this);
 
-        if (playerStats.toolUsesDurability()) {
+        if (playerStats.toolUsesDurability() && (isOriginal || AdvancedMining.Config.miningSpreadTakeDurability)) {
             if (player != null) player.damageItemStack(EquipmentSlot.HAND, 1);
             else if (tool.getItemMeta() instanceof Damageable damageable)
                 damageable.setDamage((damageable.hasMaxDamage() ? damageable.getMaxDamage() : tool.getType().getMaxDurability()) - 1);

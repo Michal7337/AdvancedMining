@@ -119,6 +119,7 @@ public final class AdvancedMining extends JavaPlugin {
         public static boolean miningSpreadEnable;
         public static float miningSpreadDivisor;
         public static float miningSpreadCap;
+        public static boolean miningSpreadTakeDurability;
 
         public static boolean disableDefaultStatModifiers;
         public static boolean enableExecutableItemsIntegration;
@@ -179,6 +180,7 @@ public final class AdvancedMining extends JavaPlugin {
             miningSpreadEnable = config.getBoolean("enable-mining-spread", true);
             miningSpreadDivisor = (float) config.getDouble("mining-spread-divisor", 100d);
             miningSpreadCap = (float) config.getDouble("mining-spread-cap", 10000d);
+            miningSpreadTakeDurability = config.getBoolean("mining-spread-take-durability", false);
 
             disableDefaultStatModifiers = config.getBoolean("disable-default-stat-modifiers", false);
             enableExecutableItemsIntegration = config.getBoolean("enable-executableitems-integration", false);

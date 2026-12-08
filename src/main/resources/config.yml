@@ -140,21 +140,24 @@ mining-spread-divisor: 100
 # Note: It's a virtual cap, meaning that the player can have more than this, but anymore will just be ignored
 mining-spread-cap: 10000
 
-# Enables integration with PlaceholderAPI, which adds placeholders for all Player Stats
-enable-placeholderapi-integration: false
-
-# Enables integration with the WorldGuard plugin, allowing you to set block place/break permissions for custom blocks. Requires WorldGuard.
-enable-worldguard-integration: false
+# Sets if blocks broken by Mining Spread should take the tool's durability.
+mining-spread-take-durability: true
 
 # Disables the default stat gathering and calculation. May be useful if working with integrations or custom additions.
 disable-default-stat-modifiers: false
 
-# Enables integration with the ExecutableItems plugin. Requires SCore and ExecutableItems to be installed
+# Enables integration with PlaceholderAPI, which adds placeholders for all Player Stats.
+enable-placeholderapi-integration: false
+
+# Enables integration with the WorldGuard plugin, allowing the plugin to respect block place/break permissions. Requires WorldGuard.
+enable-worldguard-integration: false
+
+# Enables integration with the ExecutableItems plugin. Requires SCore and ExecutableItems to be installed.
 enable-executableitems-integration: false
 
-# Enables integration with the ExecutableEvents plugin. Requires SCore and ExecutableEvents to be installed
+# Enables integration with the ExecutableEvents plugin. Requires SCore and ExecutableEvents to be installed.
 enable-executableevents-integration: false
 
-# Enables integration with the MMOItems plugin. Requires MythicLib and MMOItems to be installed
+# Enables integration with the MMOItems plugin, which adds stats from AdvancedMining allowing you to set them to custom items. Requires MythicLib and MMOItems to be installed.
 enable-mmoitems-integration: false
 
